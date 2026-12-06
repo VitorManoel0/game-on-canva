@@ -1,22 +1,17 @@
-class Tileset {
+export class Tileset {
     constructor(imagemSrc, larguraTile, alturaTile) {
         this.imagem = new Image();
         this.imagem.src = imagemSrc;
         this.larguraTile = larguraTile;
         this.alturaTile = alturaTile;
-        this.tilesporLinha = 0; 
-        
-        this.imagem.addEventListener('load', () => {
-            this.tilesporLinha = Math.floor(this.imagem.width / this.larguraTile);
-        });
     }
     
     desenharTile(ctx, indiceTile, x, y, escala = 1) {
-        let coluna = indiceTile % this.tilesporLinha;
-        let linha = Math.floor(indiceTile / this.tilesporLinha);
-        
-        let sx = coluna * this.larguraTile;
-        let sy = linha * this.alturaTile;
+        const tilesPorLinha = Math.floor(this.imagem.naturalWidth / this.larguraTile);
+        if (!tilesPorLinha) return;
+
+        const sx = (indiceTile % tilesPorLinha) * this.larguraTile;
+        const sy = Math.floor(indiceTile / tilesPorLinha) * this.alturaTile;
         
         ctx.drawImage(
             this.imagem,
@@ -28,17 +23,4 @@ class Tileset {
         );
     }
     
-    desenharTilePorPosicao(ctx, linha, coluna, x, y, escala = 1) {
-        let sx = coluna * this.larguraTile;
-        let sy = linha * this.alturaTile;
-        
-        ctx.drawImage(
-            this.imagem,
-            sx, sy,
-            this.larguraTile, this.alturaTile,
-            x, y,
-            this.larguraTile * escala,
-            this.alturaTile * escala
-        );
-    }
 }

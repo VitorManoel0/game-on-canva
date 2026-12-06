@@ -1,5 +1,5 @@
 // Dados dos personagens do jogo
-const PERSONAGENS = {
+export const PERSONAGENS = {
     BRUXAS: {
         DOROTHY: {
             assets: 'assets/imagens/personagens/dorothy.png',

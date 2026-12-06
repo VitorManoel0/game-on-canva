@@ -17,13 +17,11 @@
 
             <div class="tutorial-item">
                 <span class="key">A</span>
-                <span class="key">←</span>
                 <span class="action">Mover Esquerda</span>
             </div>
 
             <div class="tutorial-item">
                 <span class="key">D</span>
-                <span class="key">→</span>
                 <span class="action">Mover Direita</span>
             </div>
 
@@ -106,39 +104,7 @@
         </section>
     </div>
 
-    <!-- ========== BOTÃO RECARREGAR ========== -->
-
-    <!-- ========== SCRIPT DE INICIALIZAÇÃO ========== -->
-    <script>
-        // Detectar dispositivo e configurar canvas correto
-        const isMobile = window.innerWidth <= 768;
-        let canvas;
-
-        if (isMobile) {
-            canvas = document.getElementById('desenho1-mobile');
-        } else {
-            canvas = document.getElementById('desenho1');
-        }
-
-        // Sobrescrever getElementById para retornar o canvas correto
-        const originalGetElementById = document.getElementById.bind(document);
-        document.getElementById = function (id) {
-            if (id === 'desenho1') {
-                return canvas;
-            }
-            return originalGetElementById(id);
-        };
-    </script>
-
-    <!-- ========== SCRIPTS DO JOGO ========== -->
-    <script type="text/javascript" src="Jogador.js"></script>
-    <script type="text/javascript" src="Mapa.js"></script>
-    <script type="text/javascript" src="Tileset.js"></script>
-    <script type="text/javascript" src="Personagens.js"></script>
-    <script type="text/javascript" src="Personagem.js"></script>
-    <script type="text/javascript" src="DialogSystem.js"></script>
-    <script type="text/javascript" src="assets/levels/levels.js"></script>
-    <script type="text/javascript" src="Game.js"></script>
+    <script type="module" src="./main.js"></script>
 </body>
 
 </html>

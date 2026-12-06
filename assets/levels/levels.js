@@ -1,4 +1,4 @@
-const LEVELS = [
+export const LEVELS = [
     {
         background: 'assets/imagens/cenarios/bruxas_cenario.jpg',
         dialogPalette: {
