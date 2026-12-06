@@ -106,6 +106,27 @@ body {
     line-height: 1.6;
 }
 
+.btn-musica {
+    width: 100%;
+    margin-top: 16px;
+    padding: 11px 12px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    background: #667eea;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-musica:hover {
+    background: #5568d8;
+}
+
+.btn-musica:active {
+    transform: scale(0.97);
+}
+
 /* ========== LAYOUT MOBILE (GAMEBOY) ========== */
 .mobile-layout {
     display: none;
@@ -155,6 +176,17 @@ body {
     flex: 1;
     min-height: 0;
     align-items: center;
+}
+
+.gameboy-controls .btn-musica {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    border-color: #2C2C2C;
+    background: #2C2C2C;
+}
+
+.gameboy-controls .btn-musica:hover {
+    background: #444;
 }
 
 .dpad-container {
@@ -278,20 +310,12 @@ body {
 
 .tela-fim {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-        radial-gradient(circle at 20% 20%, rgba(255, 105, 180, 0.25), transparent 35%),
-        radial-gradient(circle at 80% 30%, rgba(102, 126, 234, 0.35), transparent 40%),
-        rgba(10, 7, 24, 0.88);
-    backdrop-filter: blur(6px);
+    inset: 0;
+    background: rgba(13, 9, 26, 0.9);
     display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow: auto;
     z-index: 2000;
-    padding: 24px;
+    padding: clamp(12px, 4vw, 32px);
 }
 
 .tela-fim.hidden {
@@ -299,111 +323,100 @@ body {
 }
 
 .conteudo-fim {
-    background: linear-gradient(145deg, rgba(28, 18, 61, 0.98), rgba(102, 59, 148, 0.98));
-    width: min(760px, 95vw);
-    padding: 42px 34px;
-    border-radius: 24px;
+    width: min(680px, 100%);
+    margin: auto;
+    padding: clamp(14px, 4vw, 30px);
+    background: #201436;
+    border: 4px solid #a582d9;
     text-align: center;
     box-shadow:
-        0 18px 50px rgba(0, 0, 0, 0.6),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    animation: slideIn 0.5s ease-out;
+        0 0 0 4px #100a1a,
+        0 8px 0 4px #100a1a,
+        inset 0 0 0 3px #4c326a;
 }
 
-.fim-badge {
-    display: inline-block;
-    font-family: 'ArcadeFont', sans-serif;
-    color: #ffe68a;
-    background: rgba(255, 214, 102, 0.15);
-    border: 1px solid rgba(255, 214, 102, 0.45);
-    border-radius: 999px;
-    padding: 8px 14px;
-    margin-bottom: 18px;
-    letter-spacing: 0.8px;
+.fim-cenarios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    background: #100a1a;
+    border-bottom: 4px solid #a582d9;
+    margin-bottom: clamp(18px, 4vw, 30px);
 }
 
-@keyframes slideIn {
-    from {
-        transform: scale(0.5);
-        opacity: 0;
-    }
-
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
+.fim-cenarios img {
+    display: block;
+    width: 100%;
+    height: clamp(62px, 15vw, 136px);
+    object-fit: cover;
 }
 
 .conteudo-fim h1 {
     font-family: 'ArcadeFont', sans-serif;
-    font-size: clamp(36px, 5vw, 54px);
-    color: #FFD700;
-    margin: 0 0 12px 0;
-    text-shadow: 0 4px 20px rgba(255, 215, 0, 0.45);
-}
-
-.conteudo-fim h2 {
-    font-family: Arial, sans-serif;
-    font-size: clamp(22px, 3vw, 30px);
-    color: #f5f0ff;
-    margin: 0 0 14px 0;
+    font-weight: normal;
+    font-size: clamp(21px, 5.4vw, 39px);
+    line-height: 1.25;
+    color: #ffe16b;
+    text-shadow: 3px 4px #71432e;
 }
 
 .fim-texto {
-    color: #ffffff;
-    font-size: clamp(17px, 2.3vw, 21px);
-    line-height: 1.55;
-    margin: 8px auto 28px auto;
-    max-width: 640px;
+    color: #f3e6ff;
+    font-size: clamp(16px, 2.6vw, 19px);
+    line-height: 1.5;
+    margin: 12px auto 24px;
 }
 
 .fim-acoes {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
+}
+
+.btn-cta-ingresso,
+.btn-grande {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 2px solid;
+    font-family: 'ArcadeFont', sans-serif;
+    font-size: clamp(12px, 2.3vw, 15px);
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px #100a1a;
 }
 
 .btn-cta-ingresso {
-    font-family: 'ArcadeFont', sans-serif;
-    font-size: 18px;
-    text-decoration: none;
-    padding: 14px 30px;
-    border-radius: 12px;
-    border: 2px solid #ffd24a;
-    color: #2a1345;
-    background: linear-gradient(180deg, #ffe58a, #ffc646);
-    box-shadow: 0 8px 20px rgba(255, 198, 70, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-.btn-cta-ingresso:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(255, 198, 70, 0.5);
-    filter: brightness(1.04);
+    border-color: #fff0a0;
+    color: #241637;
+    background: #ffd651;
 }
 
 .btn-grande {
-    font-family: 'ArcadeFont', sans-serif;
-    font-size: 18px;
-    padding: 14px 30px;
-    background: transparent;
-    border: 2px solid rgba(255, 255, 255, 0.55);
-    color: #fff;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    border-color: #a582d9;
+    color: #f3e6ff;
+    background: #422a60;
 }
 
+.btn-cta-ingresso:hover,
 .btn-grande:hover {
-    background: rgba(255, 255, 255, 0.12);
-    transform: translateY(-2px);
+    filter: brightness(1.16);
 }
 
+.btn-cta-ingresso:active,
 .btn-grande:active {
-    transform: translateY(0);
+    transform: translateY(3px);
+    box-shadow: 0 1px #100a1a;
+}
+
+.fim-acoes :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
 
 /* ========== DIALOG ========== */
@@ -751,20 +764,6 @@ body {
         overflow-y: auto;
     }
 
-    .conteudo-fim {
-        width: 100%;
-        padding: 28px 20px;
-    }
-
-    .fim-acoes {
-        flex-direction: column;
-    }
-
-    .btn-cta-ingresso,
-    .btn-grande {
-        width: 100%;
-    }
-
     .game-buttons {
         margin-left: 0;
         gap: 5vh;
@@ -774,6 +773,34 @@ body {
         width: 150px;
         height: 150px;
         font-size: 36px;
+    }
+}
+
+@media (max-width: 520px) {
+    .fim-acoes {
+        flex-direction: column;
+    }
+}
+
+@media (max-height: 420px) {
+    .tela-fim {
+        padding: 12px;
+    }
+
+    .conteudo-fim {
+        padding: 12px;
+    }
+
+    .fim-cenarios {
+        margin-bottom: 12px;
+    }
+
+    .fim-cenarios img {
+        height: 54px;
+    }
+
+    .fim-texto {
+        margin: 8px auto 12px;
     }
 }
 

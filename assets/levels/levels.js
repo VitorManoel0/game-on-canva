@@ -1,6 +1,6 @@
 const LEVELS = [
     {
-        background: 'assets/bruxas_cenario.jpg',
+        background: 'assets/imagens/cenarios/bruxas_cenario.jpg',
         dialogPalette: {
             primary: '#FF1493',
             secondary: '#FF69B4',
@@ -50,7 +50,7 @@ const LEVELS = [
         ],
     },
     {
-        background: 'assets/gayrotas_cenario.webp',
+        background: 'assets/imagens/cenarios/gayrotas_cenario.webp',
         dialogPalette: {
             primary: '#054114',
             secondary: '#11cc2a',
@@ -100,7 +100,7 @@ const LEVELS = [
         ],
     },
     {
-        background: 'assets/dragoes_cenario.jpg',
+        background: 'assets/imagens/cenarios/dragoes_cenario.jpg',
         fireHazard: {
             enabled: true,
             intervalMs: 5000,

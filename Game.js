@@ -54,25 +54,53 @@ function criandoGamePad() {
     bindVirtualButton('btnCima', ' ');
 }
 
+let musicaAtiva = true;
+let somFase;
+
+function atualizaBotoesMusica() {
+    document.querySelectorAll('.btn-musica').forEach(botao => {
+        botao.textContent = musicaAtiva ? '🔊 Música: ligada' : '🔇 Música: desligada';
+        botao.setAttribute('aria-pressed', String(musicaAtiva));
+    });
+}
+
+function alternarMusica() {
+    musicaAtiva = !musicaAtiva;
+
+    if (musicaAtiva) {
+        somFase?.play().catch(() => { });
+    } else {
+        somFase?.pause();
+    }
+
+    atualizaBotoesMusica();
+}
+
+function configurarBotaoMusica() {
+    document.querySelectorAll('.btn-musica').forEach(botao => {
+        botao.addEventListener('click', alternarMusica);
+    });
+    atualizaBotoesMusica();
+}
+
 function carregaSons() {
     const somInteracao = new Audio('assets/brackeys_platformer_assets/sounds/coin.wav');
     somInteracao.volume = 0.1;
 
-    const somPulo = new Audio('assets/brackeys_platformer_assets/sounds/jump.wav');
+    const somPulo = new Audio('assets/jump.wav');
     somPulo.volume = 0.1;
 
-    const somFase = new Audio('assets/background.mp3');
+    somFase = new Audio('assets/background.mp3');
     somFase.volume = 0.3;
     somFase.loop = true;
 
-    // Melhorado: com tratamento de erro para mobile/linux
     const playPromise = somFase.play();
     if (playPromise !== undefined) {
         playPromise.catch(err => {
             console.log('Áudio bloqueado. Clique para ativar.');
             // Tocar após primeiro clique
             document.addEventListener('click', function enableAudio() {
-                somFase.play();
+                if (musicaAtiva) somFase.play();
                 document.removeEventListener('click', enableAudio);
             }, { once: true });
         });
@@ -339,15 +367,15 @@ function desenharTimerFogo(tempoAtual) {
 
     const segundos = (Math.max(0, tempoRestanteMs) / 1000).toFixed(1);
     const texto = fogoHazard.active
-        ? `🔥 FOGO ATIVO: ${segundos}s`
-        : `🔥 FOGO EM: ${segundos}s`;
+        ? `FOGO ATIVO: ${segundos}s`
+        : `FOGO EM: ${segundos}s`;
 
     ctx.save();
     ctx.textAlign = 'right';
     ctx.lineWidth = 3;
     ctx.strokeStyle = 'black';
     ctx.fillStyle = fogoHazard.active ? '#FF5A1F' : '#FFD54F';
-    ctx.font = '18px ArcadeFont';
+    ctx.font = '18px ArcadeFont, Arial, sans-serif';
     ctx.strokeText(texto, canvas.width - 12, 30);
     ctx.fillText(texto, canvas.width - 12, 30);
     ctx.restore();
@@ -384,9 +412,6 @@ function jogadorEncostouNoFogo() {
     return false;
 }
 
-document.getElementById('btnRecarregar').addEventListener('click', () => {
-    location.reload();
-});
 
 const ctx = canvas.getContext("2d");
 
@@ -439,6 +464,7 @@ const teclado = {
 };
 
 const { somInteracao, somPulo } = carregaSons();
+configurarBotaoMusica();
 const jogador = new Jogador(ctx, teclado, somPulo);
 const mapa = new Mapa(ctx, 32, 32);
 let tileset = new Tileset("assets/brackeys_platformer_assets/sprites/world_tileset.png", 16, 16);
@@ -456,7 +482,7 @@ const dialogSystem = new DialogSystem();
 criandoGamePad();
 
 window.addEventListener('keydown', (e) => {
-    if (jogoPausado) return; 
+    if (jogoPausado) return;
 
     const key = e.key;
     switch (key.toLowerCase()) {
@@ -477,7 +503,7 @@ window.addEventListener('keydown', (e) => {
             teclado.baixo = true;
             break;
         case ' ':
-            e.preventDefault(); 
+            e.preventDefault();
             teclado.espaco = true;
             break;
     }
@@ -601,7 +627,7 @@ function gameLoop(tempoAtual) {
             if (personagem.interagir(jogador)) {
                 personagensInteragidos++;
                 somInteracao.currentTime = 0;
-                somInteracao.play().catch(() => { }); 
+                somInteracao.play().catch(() => { });
                 console.log("Interagiu com personagem!");
                 jogoPausado = true;
             }
@@ -615,7 +641,7 @@ function gameLoop(tempoAtual) {
     ctx.fillStyle = "white";
     ctx.strokeStyle = "black";
     ctx.lineWidth = 3;
-    ctx.font = "20px ArcadeFont";
+    ctx.font = "20px ArcadeFont, Arial, sans-serif";
     ctx.strokeText("PERSONAGENS: " + personagensInteragidos + "/" + personagens.length, 10, 30);
     ctx.fillText("PERSONAGENS: " + personagensInteragidos + "/" + personagens.length, 10, 30);
 
@@ -623,7 +649,7 @@ function gameLoop(tempoAtual) {
         ctx.fillStyle = "yellow";
         ctx.strokeStyle = "black";
         ctx.lineWidth = 2;
-        ctx.font = "16px Arial";
+        ctx.font = "16px ArcadeFont, Arial, sans-serif";
         ctx.textAlign = "center";
         ctx.strokeText("Encontre todos os personagens!", canvas.width / 2, 50);
         ctx.fillText("Encontre todos os personagens!", canvas.width / 2, 50);
@@ -632,7 +658,7 @@ function gameLoop(tempoAtual) {
         ctx.fillStyle = "#00FF00";
         ctx.strokeStyle = "black";
         ctx.lineWidth = 2;
-        ctx.font = "16px Arial";
+        ctx.font = "16px ArcadeFont, Arial, sans-serif";
         ctx.textAlign = "center";
         ctx.strokeText("Vá para a saída! →", canvas.width / 2, 50);
         ctx.fillText("Vá para a saída! →", canvas.width / 2, 50);

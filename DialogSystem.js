@@ -347,7 +347,7 @@ class DialogSystem {
 
         // Desenhar labels (suporte para nomes longos)
         ctx.fillStyle = tema.text || '#000';
-        ctx.font = 'bold 11px Arial';
+        ctx.font = '11px ArcadeFont, Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 

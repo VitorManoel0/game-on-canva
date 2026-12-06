@@ -1,7 +1,7 @@
 sprites = {
-    idle: 'assets/wizard/Idle.png',
-    direita: 'assets/wizard/Run.png',
-    pulo: 'assets/wizard/Jump.png'
+    idle: 'assets/imagens/personagens/wizard/Idle.png',
+    direita: 'assets/imagens/personagens/wizard/Run.png',
+    pulo: 'assets/imagens/personagens/wizard/Jump.png'
 }
 
 class Jogador {
@@ -65,7 +65,7 @@ class Jogador {
             this.velocidadeY = this.forcaPulo;
             this.noChao = false;
             this.som.currentTime = 0;
-            this.som.play();
+            this.som.play().catch(() => { });
         }
     }
 

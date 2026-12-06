@@ -66,7 +66,7 @@ class Personagem {
             this.ctx.fillStyle = 'white';
             this.ctx.strokeStyle = 'black';
             this.ctx.lineWidth = 3;
-            this.ctx.font = 'bold 14px Arial';
+            this.ctx.font = '14px ArcadeFont, Arial, sans-serif';
             this.ctx.textAlign = 'center';
             this.ctx.strokeText('💬', this.x + (this.larguraTile * this.escala) / 2, this.y - 10);
             this.ctx.fillText('💬', this.x + (this.larguraTile * this.escala) / 2, this.y - 10);
@@ -105,7 +105,7 @@ class Personagem {
         // Se já interagiu, mostrar check mark
         if (this.interagido) {
             this.ctx.fillStyle = '#00FF00';
-            this.ctx.font = 'bold 24px Arial';
+            this.ctx.font = '24px ArcadeFont, Arial, sans-serif';
             this.ctx.textAlign = 'center';
             this.ctx.strokeStyle = 'black';
             this.ctx.lineWidth = 3;

@@ -2,8 +2,8 @@
 const PERSONAGENS = {
     BRUXAS: {
         DOROTHY: {
-            assets: 'assets/dorothy.png',
-            assetsZoom: 'assets/dorothy_zoom.png',
+            assets: 'assets/imagens/personagens/dorothy.png',
+            assetsZoom: 'assets/imagens/personagens/dorothy_zoom.png',
             falas: [
                 "Olá! Sou Dorothy, a bruxa mais poderosa desta terra!",
                 "E uma das irmãs fundadoras desse coven",
@@ -19,8 +19,8 @@ const PERSONAGENS = {
             }
         },
         RITALIA: {
-            assets: 'assets/ritalia.png',
-            assetsZoom: 'assets/ritalia_zoom.png',
+            assets: 'assets/imagens/personagens/ritalia.png',
+            assetsZoom: 'assets/imagens/personagens/ritalia_zoom.png',
             falas: [
                 "Ritalia é meu nome! Prazer em conhecê-lo!",
                 "Sou a outra irmã fundadora desse coven.",
@@ -38,8 +38,8 @@ const PERSONAGENS = {
     },
     GAYROTAS: {
         NETURNA: {
-            assets: 'assets/neturna.png',
-            assetsZoom: 'assets/neturna_zoom.png',
+            assets: 'assets/imagens/personagens/neturna.png',
+            assetsZoom: 'assets/imagens/personagens/neturna_zoom.png',
             falas: [
                 "Olá! Sou Neturna",
                 "Sou especialista em magias de água e gelo.",
@@ -55,8 +55,8 @@ const PERSONAGENS = {
             }
         },
         FLORIELLE: {
-            assets: 'assets/florielle.png',
-            assetsZoom: 'assets/florielle_zoom.png',
+            assets: 'assets/imagens/personagens/florielle.png',
+            assetsZoom: 'assets/imagens/personagens/florielle_zoom.png',
             falas: [
                 "Olá! Sou Florielle",
                 "Sou especialista em magias de terra e natureza.",
@@ -74,8 +74,8 @@ const PERSONAGENS = {
     },
     DRAGOES: {
         BARBADIOS: {
-            assets: 'assets/dragon2.png',
-            assetsZoom: 'assets/dragon2_zoom.png',
+            assets: 'assets/imagens/personagens/dragon2.png',
+            assetsZoom: 'assets/imagens/personagens/dragon2_zoom.png',
             falas: [
                 "Eu sou Barbadios, o dragão mais feroz que já existiu!",
                 "Meu poder é a palavra!",
@@ -91,8 +91,8 @@ const PERSONAGENS = {
         },
         LILLORYS: {
 
-            assets: 'assets/dragon1.png',
-            assetsZoom: 'assets/dragon1_zoom.png',
+            assets: 'assets/imagens/personagens/dragon1.png',
+            assetsZoom: 'assets/imagens/personagens/dragon1_zoom.png',
             falas: [
                 "Eu sou Lillorys, a Dragonesa mais sábia e poderosa!",
                 "Sou a dragoa mais antiga e experiente desta terra, com conhecimento de todas as magias!",

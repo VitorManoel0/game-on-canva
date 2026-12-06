@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="preload" href="css/font/ARCADE_N.TTF" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <title>Jogo de Plataforma - Personagens</title>
+    <title>Gayrotas</title>
 </head>
 
 <body>
     <!-- ========== LAYOUT DESKTOP ========== -->
     <div class="desktop-layout">
         <div class="tutorial-panel">
-            <h2>🎮 CONTROLES</h2>
+            <h2>🕹️ CONTROLES</h2>
 
             <div class="tutorial-item">
                 <span class="key">A</span>
@@ -39,6 +40,10 @@
                     Depois vá até a saída para avançar de fase!
                 </p>
             </div>
+
+            <button class="btn-musica" type="button" aria-pressed="true">
+                🔊 Música: ligada
+            </button>
         </div>
 
         <div class="game-container">
@@ -70,36 +75,38 @@
             <div class="action-buttons">
                 <div class="action-button jump" id="btnPular">A</div>
             </div>
+
+            <button class="btn-musica" type="button" aria-pressed="true">
+                🔊 Música: ligada
+            </button>
         </div>
     </div>
 
     <!-- ========== TELA DE FIM DE JOGO ========== -->
     <div id="telaFimDeJogo" class="tela-fim hidden">
-        <div class="conteudo-fim">
-            <span class="fim-badge">✨ Jornada Concluída ✨</span>
-            <h1>Parabéns!</h1>
-            <h2>Você finalizou o jogo</h2>
+        <section class="conteudo-fim" aria-labelledby="tituloFim">
+            <div class="fim-cenarios" aria-hidden="true">
+                <img src="assets/imagens/cenarios/bruxas_cenario.jpg" alt="" loading="lazy">
+                <img src="assets/imagens/cenarios/gayrotas_cenario.webp" alt="" loading="lazy">
+                <img src="assets/imagens/cenarios/dragoes_cenario.jpg" alt="" loading="lazy">
+            </div>
+            <h1 id="tituloFim">JORNADA COMPLETA</h1>
             <p class="fim-texto">
-                Se quiser saber mais sobre como essa história irá se desenrolar,
-                garanta seu ingresso.
+                A história das Gayrotas Mágicas continua no palco.
             </p>
 
             <div class="fim-acoes">
-                <a
-                    class="btn-cta-ingresso"
-                    href="https://www.sympla.com.br/evento/vi-mostra-cenica-gayrotas-magicas/3299024"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    🎟️ Garantir ingresso
+                <a class="btn-cta-ingresso"
+                    href="https://www.sympla.com.br/evento/vi-mostra-cenica-gayrotas-magicas/3299024" target="_blank"
+                    rel="noopener noreferrer">
+                    Garantir ingresso
                 </a>
-                <button id="btnJogarNovamente" class="btn-grande">🔄 Jogar Novamente</button>
+                <button type="button" id="btnJogarNovamente" class="btn-grande">Jogar novamente</button>
             </div>
-        </div>
+        </section>
     </div>
 
     <!-- ========== BOTÃO RECARREGAR ========== -->
-    <button id="btnRecarregar">🔄 Recarregar</button>
 
     <!-- ========== SCRIPT DE INICIALIZAÇÃO ========== -->
     <script>
